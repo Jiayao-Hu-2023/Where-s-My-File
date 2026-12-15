@@ -42,6 +42,7 @@ Also, hier ist sie: **einmal scannen, in Millisekunden suchen.** Kein Aufräumen
 | Filter by type: word / excel / ppt / powerbi / pdf … | Filter nach Typ: word / excel / ppt / powerbi / pdf … | 按类型过滤：word / excel / ppt / powerbi / pdf… |
 | Filter by date & size | Filter nach Datum und Größe | 按日期和大小过滤 |
 | Content search inside Office/PDF/text files | Inhaltssuche in Office/PDF/Textdateien | Office/PDF/文本文件内容搜索 |
+| `--launch` opens the file with its default app | `--launch` öffnet die Datei mit dem Standardprogramm | `--launch` 用系统默认程序直接打开文件 |
 | `--open` jumps to the file in Explorer | `--open` springt zur Datei im Explorer | `--open` 在资源管理器中直接定位文件 |
 
 ## Usage / Verwendung / 用法
@@ -60,9 +61,15 @@ python3 scripts/find_files.py "invoice" --after 2026-11-01
 python3 scripts/index_desktop.py --refresh --content
 python3 scripts/find_files.py "munich"
 
-# 5. Reveal in Explorer / Im Explorer anzeigen / 资源管理器中定位
+# 5. Open the file directly (like double-click) / Datei direkt öffnen (wie Doppelklick) / 直接打开文件（相当于双击）
+python3 scripts/find_files.py "kunden gespraech" --launch 1
+
+# 6. Reveal in Explorer / Im Explorer anzeigen / 资源管理器中定位
 python3 scripts/find_files.py "kunden gespraech" --open 1
 ```
+
+> `--launch` and `--open` automatically follow `.lnk` shortcuts and open/reveal the **real target file**, not the shortcut.
+> `--launch` 和 `--open` 会自动跟随 `.lnk` 快捷方式，打开/定位的是**真实目标文件**而非快捷方式本身。
 
 ## Requirements / Voraussetzungen / 依赖
 
