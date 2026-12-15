@@ -25,13 +25,14 @@ Search a cluttered desktop in milliseconds: build a local index once, then fuzzy
    ```bash
    python3 scripts/find_files.py "quarterly report" --ext excel
    python3 scripts/find_files.py "invoice" --after 2026-11-01
-   python3 scripts/find_files.py "kunden gespraech" --ext ppt --open 1
+   python3 scripts/find_files.py "kunden gespraech" --launch 1
    ```
 
    - Extract the most distinctive keywords from the user's description (project names, quarters, people names); German/English/Chinese keywords all work as plain substrings or fuzzy matches.
    - `--ext` accepts extensions (`docx,xlsx`) or type names (`word`, `excel`, `ppt`, `powerpoint`, `powerbi`, `pdf`, `image`, `archive`).
    - Date filters: `--after` / `--before` (YYYY-MM-DD); size filter: `--larger-than MB`.
-   - `--open N` reveals the Nth result in Windows Explorer. Report the `.lnk` shortcut's **real target path**, not the shortcut path, when present.
+   - `--launch N` opens the Nth result with its default application (double-click behavior); `--open N` reveals it in Windows Explorer. Both follow a `.lnk` shortcut to its real target automatically.
+   - When the user says "打开/ open it / mach das mal auf", rerun the search with `--launch 1` (or the matching result number). For "在文件夹里显示 / show in folder / wo liegt das", use `--open 1`.
 
 3. **Interpret results.**
    - Present top matches as: file name → real path → modified time.
