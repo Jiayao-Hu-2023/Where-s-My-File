@@ -66,6 +66,22 @@ def parse_ext_filter(spec):
     return allowed
 
 
+def pick_target(entry):
+    """Prefer a shortcut's real target over the .lnk path itself."""
+    return entry.get("shortcut_target") or entry["path"]
+
+
+def launch_file(path):
+    """Open the file with its default Windows application (no-op elsewhere)."""
+    if os.name != "nt":
+        print("Direct launch is Windows-only.", file=sys.stderr)
+        return
+    try:
+        os.startfile(path)  # noqa: S606
+    except OSError as exc:
+        print(f"Cannot open {path}: {exc}", file=sys.stderr)
+
+
 def open_in_explorer(path):
     """Reveal the file in Windows Explorer (no-op elsewhere)."""
     if os.name != "nt":
@@ -89,6 +105,8 @@ def main():
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--open", type=int, default=0, metavar="N",
                     help="reveal the Nth result in Windows Explorer")
+    ap.add_argument("--launch", type=int, default=0, metavar="N",
+                    help="open the Nth result with its default application")
     args = ap.parse_args()
 
     if not os.path.exists(args.db):
@@ -131,9 +149,13 @@ def main():
     if not results:
         print("No match. Try fewer/different keywords, or --refresh the index.")
 
+    if args.launch and results:
+        n = min(args.launch, len(results)) - 1
+        launch_file(pick_target(results[n][1]))
+
     if args.open and results:
         n = min(args.open, len(results)) - 1
-        open_in_explorer(results[n][1]["path"])
+        open_in_explorer(pick_target(results[n][1]))
 
 
 if __name__ == "__main__":
